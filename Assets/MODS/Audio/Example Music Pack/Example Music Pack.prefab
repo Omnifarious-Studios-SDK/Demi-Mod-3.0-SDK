@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &452695616015745792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7646676682875455156}
+  - component: {fileID: 2838293347445282285}
+  m_Layer: 0
+  m_Name: Example Music Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7646676682875455156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452695616015745792}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2838293347445282285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452695616015745792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026172ca51caba04ea5a3e4c0f68f239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemiMod.Audio.AudioPackManifest
+  formatVersion: 1
+  packType: 0
+  packName: Example Music Pack
+  author: Demigod Examples
+  entries:
+  - clipId: 228bc36eecd6418bbc66b20e5d74409a
+    address: 228bc36eecd6418bbc66b20e5d74409a
+    title: Test_track_one
+    artist: Demigod Examples
+    durationSeconds: 8
+    volume: 1
+    loop: 0
+    editorClipGuid: 7349beb344742994db976799102745be
+  - clipId: 5d737c43f36a4540b62077666f69e325
+    address: 5d737c43f36a4540b62077666f69e325
+    title: Test_track_two
+    artist: Demigod Examples
+    durationSeconds: 8
+    volume: 1
+    loop: 0
+    editorClipGuid: 6dddf1c5b9c0023458dc6b62c3d5f24a

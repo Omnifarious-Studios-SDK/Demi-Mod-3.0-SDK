@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662e13b47a5c47e4e8187e8d8922dac1, type: 3}
+  m_Name: DataHolder
+  m_EditorClassIdentifier: 
+  userDefinedModsLocation: 
+  lastAddressableBuildPath: 
+  handPoseCopierGameObject: {fileID: 0}
+  handPoseBuildLocation: 
+  lastPlayerAvatarPrefab: {fileID: 1550244803850473922, guid: 8f1c886d272b23347a00632cdc4e68b6, type: 3}
+  lastPlayerAvatarName: Player Avatar - MaleDummy
+  lastEnemyModel: {fileID: 0}
+  lastEnemyModelName: MaleDummy
+  lastRagdollRoot: {fileID: 0}
+  lastRagdollRootName: Ragdoll
+  lastEnemyAvatarFinalPrefab: {fileID: 7976772319497905118, guid: dd59f1a4253a91e4c892d1b093eec1fb, type: 3}
+  lastEnemyAvatarRootName: MaleDummy
+  lastWeaponModel: {fileID: 0}
+  lastWeaponModelName: Claw Test
+  lastWeaponModScript: {fileID: 0}
+  lastWeaponModRoot: {fileID: 0}
+  lastWeaponModRootName: Shield Shape Root
+  lastWeaponFinalPrefab: {fileID: 2062856519857078342, guid: 9519234cb27a38c418fe3736010ff350, type: 3}
+  lastWeaponPrefabName: 
+  modSourceLinks: []

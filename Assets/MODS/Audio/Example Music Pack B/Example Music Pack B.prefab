@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1779814248237051284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3012381519108321835}
+  - component: {fileID: 506935768660596637}
+  m_Layer: 0
+  m_Name: Example Music Pack B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3012381519108321835
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779814248237051284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &506935768660596637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779814248237051284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026172ca51caba04ea5a3e4c0f68f239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemiMod.Audio.AudioPackManifest
+  formatVersion: 1
+  packType: 0
+  packName: Example Music Pack B
+  author: Demigod Examples
+  entries:
+  - clipId: e1ae018f275241e58b2f19dc3f98ea42
+    address: e1ae018f275241e58b2f19dc3f98ea42
+    title: Test_track_two
+    artist: Demigod Examples
+    durationSeconds: 8
+    volume: 1
+    loop: 0
+    editorClipGuid: 6dddf1c5b9c0023458dc6b62c3d5f24a

@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1118622513632408548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 210898127115099583}
+  - component: {fileID: 1183596308296557608}
+  m_Layer: 0
+  m_Name: Example Audio Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &210898127115099583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118622513632408548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1183596308296557608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118622513632408548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470fb886e19f64e4e84f89ca231df3b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modName: Example Audio Pack
+  author: Omnifarious Studios
+  version: 1.0
+  soundGroups:
+  - groupName: Example Web Shoot
+    variations:
+    - clipName: test_web_shoot
+      clip: {fileID: 8300000, guid: e77179dbafcae374fa600d12ff780ac0, type: 3}
+      volume: 1
+      pitch: 1
+      loop: 0
+    - clipName: test_web_shoot_alt
+      clip: {fileID: 8300000, guid: 95aed859da4d55e4480a09a01e9d6ce5, type: 3}
+      volume: 1
+      pitch: 1
+      loop: 0
+    replacesGameSound: Web Projectile
+    is3D: 1
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 500
+  - groupName: Example Web Thwip
+    variations:
+    - clipName: test_web_thwip
+      clip: {fileID: 8300000, guid: b334349c66a033d45993172e46a19cda, type: 3}
+      volume: 1
+      pitch: 1
+      loop: 0
+    replacesGameSound: Web Thwip_V2
+    is3D: 1
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 500
+  playlists:
+  - playlistName: Example Test Playlist
+    songs:
+    - songName: Test Track One
+      clip: {fileID: 8300000, guid: 7349beb344742994db976799102745be, type: 3}
+      volume: 0.8
+      pitch: 1
+      loop: 1
+      customStartTime: 0
+    - songName: Test Track Two
+      clip: {fileID: 8300000, guid: 6dddf1c5b9c0023458dc6b62c3d5f24a, type: 3}
+      volume: 0.8
+      pitch: 1
+      loop: 1
+      customStartTime: 0
+    crossFadeTime: 1
+    fadeInFirstSong: 0
+    fadeOutLastSong: 0
+  appendToExistingGroups: 0
+  groupsToAppendTo: []

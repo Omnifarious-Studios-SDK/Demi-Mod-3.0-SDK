@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e3de4a6157bf2488d85d974bb7457f, type: 3}
+  m_Name: DemiModConfig
+  m_EditorClassIdentifier: 
+  gameId: 4747
+  defaultLocalGroupName: Default Local Group
+  localBuildPathKey: Local.BuildPath
+  localLoadPathKey: Local.LoadPath
+  modNameMaxLength: 5
+  windowsLoadPath: C:/Users/Public/mod.io/4747/mods/{LOCAL_FILE_NAME}/
+  androidLoadPath: '{UnityEngine.Application.persistentDataPath}/mod.io/4747/mods/{LOCAL_FILE_NAME}/'
+  avatarLabel: Player Avatar
+  mapLabel: Map
+  enemyLabel: Enemy Avatar
+  weaponLabel: Weapon
