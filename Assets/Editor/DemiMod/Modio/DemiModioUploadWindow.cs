@@ -313,14 +313,14 @@ namespace DemiMod.ModioIntegration
             using (new EditorGUILayout.HorizontalScope())
             {
                 using (new EditorGUI.DisabledScope(_step == 0))
-                    if (DemiModEditorUI.Button("< Back", null, 26))
+                    if (DemiModEditorUI.Button("← Back", null, 26))
                         _step = Mathf.Max(0, _step - 1);
 
                 GUILayout.FlexibleSpace();
 
                 if (_step < StepCount - 1)
                 {
-                    if (DemiModEditorUI.AccentButton("Next >", null, 26))
+                    if (DemiModEditorUI.AccentButton("Next →", null, 26))
                         TryAdvance();
                 }
                 else

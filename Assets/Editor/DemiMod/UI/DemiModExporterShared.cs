@@ -182,7 +182,7 @@ namespace DemiMod.EditorUI
             using (new EditorGUILayout.HorizontalScope())
             {
                 using (new EditorGUI.DisabledScope(step == 0))
-                    if (GUILayout.Button("< Back", GUILayout.Height(24))) step = Mathf.Max(0, step - 1);
+                    if (GUILayout.Button("← Back", GUILayout.Height(24))) step = Mathf.Max(0, step - 1);
 
                 if (onSave != null)
                     using (new EditorGUI.DisabledScope(!canSave))
@@ -191,7 +191,7 @@ namespace DemiMod.EditorUI
                 GUILayout.FlexibleSpace();
 
                 using (new EditorGUI.DisabledScope(step >= count - 1 || !canAdvance))
-                    if (GUILayout.Button("Next >", GUILayout.Height(24))) step = Mathf.Min(count - 1, step + 1);
+                    if (GUILayout.Button("Next →", GUILayout.Height(24))) step = Mathf.Min(count - 1, step + 1);
             }
             return step;
         }

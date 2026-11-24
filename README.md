@@ -40,7 +40,9 @@ Building needs the open scene saved (Unity cannot build with unsaved scenes); yo
 
 ## Guides
 
-- Player Avatar Modding: 
-- Map Modding: 
-- Enemy Avatar Modding: 
-- Weapon Modding:
+- Getting Started (install, how modding works, uploading, FAQ): https://docs.google.com/document/d/14tsXCUvfJJbcCQ89-0L8KlWmvEozRGAooC3pi35_tJE/edit?usp=sharing
+- Player Avatar Modding: https://docs.google.com/document/d/1CzMQQC9tiomK14LX9my95wV1vmnryffTxROPJCeTeF0/edit?usp=sharing
+- Map Modding: https://docs.google.com/document/d/1rckq9qAu583oqHZ8oovsFjaNgclTrvzXkgRat1ecjIM/edit?usp=sharing
+- Enemy Avatar Modding: https://docs.google.com/document/d/1n0BN1vnPqeN24SblUFEgttC89-utjz4St61ZGVGjOSw/edit?usp=sharing
+- Weapon Modding: https://docs.google.com/document/d/1z2y85YZ5YjKnnQrDxPlYrvIZ2Eg6Fsjha-_16YGaaCU/edit?usp=sharing
+- Audio Modding: https://docs.google.com/document/d/1csDFvF1ewMsMJkZUkRAB3xH5sHjFhSotOzX--B-sH2k/edit?usp=sharing

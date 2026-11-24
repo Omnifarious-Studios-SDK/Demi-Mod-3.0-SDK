@@ -230,7 +230,7 @@ public class ProjectDemiModWeaponExporter : EditorWindow
                         AutoPlaceWeaponMarkers();
                     }
 
-                    if (GUILayout.Button("Flip Tip and Handle", GUILayout.Height(20)))
+                    if (GUILayout.Button("Flip Tip ⇄ Handle", GUILayout.Height(20)))
                     {
                         flipWeaponTip = !flipWeaponTip;
                         AutoPlaceWeaponMarkers();

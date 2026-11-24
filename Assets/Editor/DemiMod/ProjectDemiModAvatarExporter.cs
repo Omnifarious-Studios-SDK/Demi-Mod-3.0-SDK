@@ -298,7 +298,7 @@ public class ProjectDemiModAvatarExporter : EditorWindow
             using (new EditorGUI.DisabledScope(playerAvatarScript == null || playerAvatar == null))
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("Mirror Hands: Left to Right", GUILayout.Height(20))) MirrorHands(true);
+                if (GUILayout.Button("Mirror Hands: Left → Right", GUILayout.Height(20))) MirrorHands(true);
                 if (GUILayout.Button("Right to Left", GUILayout.Height(20))) MirrorHands(false);
             }
             EditorGUILayout.LabelField("Copies the palm, web origin and grab points from one hand to the other, mirrored.", EditorStyles.wordWrappedMiniLabel);
@@ -992,7 +992,7 @@ public class ProjectDemiModAvatarExporter : EditorWindow
         using (new EditorGUILayout.HorizontalScope())
         {
             using (new EditorGUI.DisabledScope(wizardStep == 0))
-                if (GUILayout.Button("< Back", GUILayout.Height(24))) wizardStep = Mathf.Max(0, wizardStep - 1);
+                if (GUILayout.Button("← Back", GUILayout.Height(24))) wizardStep = Mathf.Max(0, wizardStep - 1);
 
             using (new EditorGUI.DisabledScope(playerAvatar == null))
                 if (GUILayout.Button("Save Prefab", GUILayout.Height(24))) SaveEnemyAvatarPrefab();
@@ -1000,7 +1000,7 @@ public class ProjectDemiModAvatarExporter : EditorWindow
             GUILayout.FlexibleSpace();
 
             using (new EditorGUI.DisabledScope(wizardStep >= WizardTitles.Length - 1 || !canAdvance))
-                if (GUILayout.Button("Next >", GUILayout.Height(24))) wizardStep = Mathf.Min(WizardTitles.Length - 1, wizardStep + 1);
+                if (GUILayout.Button("Next →", GUILayout.Height(24))) wizardStep = Mathf.Min(WizardTitles.Length - 1, wizardStep + 1);
         }
     }
 
