@@ -161,11 +161,21 @@ public class ProjectDemiModMapExporter : EditorWindow
                 Debug.Log("Attempting to bake Lighting");
             }
 
-            if (GUILayout.Button("Bake Occlusion Culling"))
+            using (new EditorGUILayout.HorizontalScope())
             {
-                StaticOcclusionCulling.Compute();
-                Debug.Log("Attempting to bake Occlusion Culling");
+                if (GUILayout.Button(new GUIContent("Scan Occlusion",
+                        "Finds the big solid things that block the view (walls, floors, buildings) and marks everything static so it can be hidden behind them. Glass, foliage and small props never block. Bake All does this for you.")))
+                {
+                    DemiMod.EditorUI.DemiModOcclusionTagger.Apply(out var scan);
+                    Debug.Log("[DemiMod] Scan Occlusion: " + scan);
+                }
+
+                if (GUILayout.Button("Bake Occlusion Culling"))
+                {
+                    BakeOcclusion("Bake Occlusion Culling");
+                }
             }
+            DrawOcclusionScan();
 
             if (GUILayout.Button("Collect All Props"))
             {
@@ -368,40 +378,45 @@ public class ProjectDemiModMapExporter : EditorWindow
         Lightmapping.Bake();
         Debug.Log("[DemiMod] Bake All: lighting baked.");
 
-        // Occlusion needs Occluder/Occludee Static renderers. Lighting-static geometry doesn't move, so mark it too.
-        if (EnsureOcclusionStatic(out int marked))
-        {
-            if (marked > 0) Debug.Log($"[DemiMod] Bake All: marked {marked} lighting-static renderer(s) Occluder/Occludee Static for occlusion culling.");
-            StaticOcclusionCulling.Compute();
-            Debug.Log("[DemiMod] Bake All: occlusion culling computed.");
-        }
-        else
-        {
-            Debug.LogWarning("[DemiMod] Bake All: skipped occlusion culling - no renderer in this scene is marked Static. " +
-                             "Mark the level geometry that never moves as Static (Inspector, top right), then Bake All again. " +
-                             "Without it the game draws everything behind walls too, which costs frame rate on Quest.");
-        }
+        BakeOcclusion("Bake All");
 
         Debug.Log("[DemiMod] Bake All: " + DemiMod.EditorUI.DemiModMapNavMesh.BakeAll() + ". Done.");
     }
 
-    /// <summary>True when the scene has occlusion-static renderers, marking lighting-static ones if needed.</summary>
-    static bool EnsureOcclusionStatic(out int marked)
+    /// <summary>
+    /// Sets the occlusion flags with DemiModOcclusionTagger, then bakes occlusion culling. Logs a warning instead
+    /// when nothing in the scene can block the view.
+    /// </summary>
+    public static void BakeOcclusion(string caller)
     {
-        marked = 0;
-        var renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-        const StaticEditorFlags occ = StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
-        if (renderers.Any(r => (GameObjectUtility.GetStaticEditorFlags(r.gameObject) & occ) != 0)) return true;
-        foreach (Renderer r in renderers)
+        if (DemiMod.EditorUI.DemiModOcclusionTagger.Apply(out var tags))
         {
-            var flags = GameObjectUtility.GetStaticEditorFlags(r.gameObject);
-            if ((flags & StaticEditorFlags.ContributeGI) == 0) continue;
-            Undo.RecordObject(r.gameObject, "Mark occlusion static");
-            GameObjectUtility.SetStaticEditorFlags(r.gameObject, flags | occ);
-            marked++;
+            Debug.Log($"[DemiMod] {caller}: {tags}");
+            StaticOcclusionCulling.Compute();
+            Debug.Log($"[DemiMod] {caller}: occlusion culling computed.");
         }
-        if (marked > 0) EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-        return marked > 0;
+        else
+        {
+            Debug.LogWarning($"[DemiMod] {caller}: skipped occlusion culling - nothing in this scene is big, solid and Static. " +
+                             "Mark the level geometry that never moves (walls, floors, buildings) as Static (Inspector, top right), then bake again. " +
+                             "Without it the game draws everything behind walls too, which costs frame rate on Quest.");
+        }
+    }
+
+    /// <summary>Shows the last occlusion scan, with buttons that select each group in the scene.</summary>
+    static void DrawOcclusionScan()
+    {
+        var scan = DemiMod.EditorUI.DemiModOcclusionTagger.Last;
+        if (scan == null) return;
+        EditorGUILayout.HelpBox(scan.Summary + "\nBlockers hide what is behind them. Everything else static is hidden " +
+                                "when a blocker is in the way. To make something block, tick only Occluder Static on it; " +
+                                "to stop it blocking, tick only Occludee Static. The scan keeps your choice.", MessageType.Info);
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            if (GUILayout.Button("Select Blockers")) DemiMod.EditorUI.DemiModOcclusionTagger.Select(scan.blockers);
+            if (GUILayout.Button("Select Hidden-when-blocked")) DemiMod.EditorUI.DemiModOcclusionTagger.Select(scan.hidden);
+            if (GUILayout.Button("Select Skipped")) DemiMod.EditorUI.DemiModOcclusionTagger.Select(scan.skipped);
+        }
     }
 
     public void CollectAllProps()

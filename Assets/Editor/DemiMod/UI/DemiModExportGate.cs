@@ -263,6 +263,16 @@ namespace DemiMod.EditorUI
                     continue;
                 }
 
+                if (check.label == "Occlusion culling")
+                {
+                    issues.Add(Fixable(DemiModSeverity.Warning,
+                        "This map has static geometry but no occlusion culling baked, so the game draws everything " +
+                        "behind walls too. That costs frame rate, most of all on Quest. The button scans the map, " +
+                        "picks the walls and buildings that block the view, and bakes it.",
+                        "Bake Occlusion", () => { ProjectDemiModMapExporter.BakeOcclusion("Preflight"); return DemiModOcclusionTagger.HasOcclusionData(); }));
+                    continue;
+                }
+
                 if (check.label == "SceneController present")
                 {
                     issues.Add(Err("This scene has no SceneController, " +

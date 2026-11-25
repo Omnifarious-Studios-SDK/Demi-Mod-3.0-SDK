@@ -207,19 +207,37 @@ namespace DemiMod.EditorUI
                 checks.Add(Ref("Enemy spawnpoints holder", sc.enemySpawnpointsHolder));
             }
 
-            // Humanoid is required. Mech is optional since a small map may have no room for the Mecha.
+            // Humanoid is required. The other types are optional since a small map may have no room for big enemies.
             bool humanoid = DemiModMapNavMesh.HasBaked(0);
             bool legacy = !humanoid && HasBakedNavMesh(out int _);
-            bool mech = DemiModMapNavMesh.HasBaked(DemiModMapNavMesh.AgentKinds[1].agentTypeId);
-            string mechNote = mech ? "Mech baked." : "No Mech NavMesh: the Mecha cannot walk here (fine if the map is too small for it).";
+            var baked = new List<string>();
+            var missing = new List<string>();
+            foreach (DemiModMapNavMesh.AgentKind kind in DemiModMapNavMesh.AgentKinds)
+            {
+                if (kind.required)
+                {
+                    continue;
+                }
+                if (DemiModMapNavMesh.HasBaked(kind.agentTypeId))
+                {
+                    baked.Add(kind.name);
+                }
+                else
+                {
+                    missing.Add(kind.name + " (" + kind.usedBy + ")");
+                }
+            }
+            string bigNote = (baked.Count > 0 ? string.Join(", ", baked) + " baked. " : "") +
+                             (missing.Count > 0 ? "No NavMesh for " + string.Join(", ", missing) + ": they cannot walk here (fine if the map is too small for them)." : "");
+            bigNote = bigNote.TrimEnd();
             checks.Add(new SceneCheck
             {
                 label = "Baked NavMesh",
                 ok = humanoid || legacy,
                 detail = humanoid
-                    ? "Humanoid baked. " + mechNote
+                    ? "Humanoid baked. " + bigNote
                     : legacy
-                        ? "Old-style NavMesh only (no Mecha). Bake again to switch to NavMesh surfaces. " + mechNote
+                        ? "Old-style NavMesh only (Humanoid only). Bake again to switch to NavMesh surfaces. " + bigNote
                         : "No NavMesh baked, so enemies can't move around the map. Bake it below.",
             });
 
@@ -232,6 +250,20 @@ namespace DemiMod.EditorUI
                     ? "All Volume overrides are supported."
                     : "The game will switch these off when the map loads: " + string.Join(", ", unsupported) + ". " +
                       DemiModPostProcessingSupport.SupportedText,
+            });
+
+            // Occlusion culling only matters when the map has static geometry.
+            bool hasStatic = DemiModOcclusionTagger.HasStaticGeometry();
+            bool hasOcclusion = DemiModOcclusionTagger.HasOcclusionData();
+            checks.Add(new SceneCheck
+            {
+                label = "Occlusion culling",
+                ok = !hasStatic || hasOcclusion,
+                detail = hasOcclusion
+                    ? "Baked."
+                    : hasStatic
+                        ? "Not baked. The game will draw everything behind walls too, which costs frame rate on Quest. Press Bake All (or Bake Occlusion Culling) on the Scene Setup step."
+                        : "Nothing in the map is Static, so there is nothing to bake.",
             });
 
             return checks;

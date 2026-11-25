@@ -11,8 +11,15 @@ using UnityEngine.AI;
 namespace DemiMod.EditorUI
 {
     /// <summary>
-    /// Bakes one NavMeshSurface per ground enemy size and saves each as an asset next to the scene.
-    /// Humanoid covers every walking enemy except the Mecha, which has its own wider agent. Flyers don't use a NavMesh.
+    /// Bakes one NavMeshSurface per NavMesh agent type the game has and saves each as an asset next to the scene.
+    /// Flyers don't use a NavMesh.
+    ///
+    /// Humanoid covers every person-sized and large walker and is the only one a map must have. Mech (the Mecha),
+    /// Ingenalvus (the Insect Queen) and Large Robot are baked too, since players can spawn any enemy on any map.
+    /// A map too tight for a big agent just gets an empty mesh for it, which is reported, not an error.
+    ///
+    /// Voxel size stays on Unity's automatic setting (agent radius / 3), like the game's own levels, so the big
+    /// types bake quickly. The agent type ids must match the game's (ProjectSettings/NavMeshAreas.asset).
     /// </summary>
     public static class DemiModMapNavMesh
     {
@@ -26,9 +33,26 @@ namespace DemiMod.EditorUI
 
         public static readonly AgentKind[] AgentKinds =
         {
-            new AgentKind { name = "Humanoid", agentTypeId = 0, required = true, usedBy = "every ground enemy except the Mecha" },
+            new AgentKind { name = "Humanoid", agentTypeId = 0, required = true, usedBy = "every ground enemy except the Mecha and the Insect Queen" },
             new AgentKind { name = "Mech", agentTypeId = -902729914, required = false, usedBy = "the Mecha" },
+            new AgentKind { name = "Ingenalvus", agentTypeId = -1923039037, required = false, usedBy = "the Insect Queen" },
+            new AgentKind { name = "Large Robot", agentTypeId = -1372625422, required = false, usedBy = "large walkers (the game's own levels bake it too)" },
         };
+
+        /// <summary>The agent kind for this id; false when it is not one of <see cref="AgentKinds"/>.</summary>
+        public static bool TryGetKind(int agentTypeId, out AgentKind kind)
+        {
+            foreach (AgentKind candidate in AgentKinds)
+            {
+                if (candidate.agentTypeId == agentTypeId)
+                {
+                    kind = candidate;
+                    return true;
+                }
+            }
+            kind = default;
+            return false;
+        }
 
         const string RootName = "NavMesh Surfaces";
 
@@ -99,6 +123,8 @@ namespace DemiMod.EditorUI
                     surface.collectObjects = CollectObjects.All;
                     surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
                     surface.layerMask = GroundMask();
+                    surface.overrideVoxelSize = false;
+                    surface.overrideTileSize = false;
                 }
                 result.Add(surface);
             }
@@ -116,27 +142,44 @@ namespace DemiMod.EditorUI
                 return "Save the scene first: the NavMesh is stored next to it.";
             }
 
+            // Surface bakes replace the old scene-wide NavMesh. Cleared first so it doesn't add to the counts below.
+            UnityEditor.AI.NavMeshBuilder.ClearAllNavMeshes();
+
             Physics.SyncTransforms();
             var parts = new List<string>();
+            var total = System.Diagnostics.Stopwatch.StartNew();
             foreach (NavMeshSurface surface in EnsureSurfaces())
             {
                 string kindName = NavMesh.GetSettingsNameFromID(surface.agentTypeID);
+                bool known = TryGetKind(surface.agentTypeID, out AgentKind kind);
                 Undo.RecordObject(surface, "Bake NavMesh");
 
+                var watch = System.Diagnostics.Stopwatch.StartNew();
                 NavMeshData old = surface.navMeshData;
                 surface.BuildNavMesh();
+                long bakeMs = watch.ElapsedMilliseconds;
                 SaveSurfaceAsset(surface, old, scene.path, kindName);
 
-                parts.Add(kindName + (TrianglesFor(surface) > 0 ? " baked" : " has nothing walkable (map too tight for it)"));
+                int tris = TrianglesFor(surface);
+                string line;
+                if (tris > 0)
+                {
+                    line = $"{kindName} {tris} triangles ({bakeMs} ms)";
+                }
+                else if (!known || kind.required)
+                {
+                    line = $"{kindName} has nothing walkable ({bakeMs} ms)";
+                }
+                else
+                {
+                    line = $"{kindName} 0 triangles ({bakeMs} ms, map too tight for {kind.usedBy}, which is fine)";
+                }
+                parts.Add(line);
                 EditorUtility.SetDirty(surface);
             }
 
-            // Surface bakes replace the old scene-wide NavMesh.
-            UnityEditor.AI.NavMeshBuilder.ClearAllNavMeshes();
-
             EditorSceneManager.MarkSceneDirty(scene);
-            NavMeshTriangulation all = NavMesh.CalculateTriangulation();
-            string summary = "NavMesh: " + string.Join(", ", parts) + $" ({(all.indices != null ? all.indices.Length / 3 : 0)} triangles in all)";
+            string summary = "NavMesh: " + string.Join(", ", parts) + $". {total.ElapsedMilliseconds} ms in all";
             Debug.Log("[DemiMod] " + summary);
             return summary;
         }
@@ -156,11 +199,12 @@ namespace DemiMod.EditorUI
 
             string path = folder + "/NavMesh-" + kindName.Replace(' ', '_') + ".asset";
 
-            // Replace the previous bake instead of piling up copies.
+            // Replace the previous bake instead of piling up copies, but only when that asset is in this scene's own
+            // folder. A duplicated scene still points at the original scene's NavMesh, which must not be deleted.
             if (old != null && EditorUtility.IsPersistent(old) && old != surface.navMeshData)
             {
                 string oldPath = AssetDatabase.GetAssetPath(old);
-                if (!string.IsNullOrEmpty(oldPath) && oldPath != path)
+                if (!string.IsNullOrEmpty(oldPath) && oldPath != path && oldPath.StartsWith(folder + "/"))
                 {
                     AssetDatabase.DeleteAsset(oldPath);
                 }
@@ -184,15 +228,33 @@ namespace DemiMod.EditorUI
             {
                 return 0;
             }
-            Bounds b = surface.navMeshData.sourceBounds;
-            Vector3 centre = surface.navMeshData.position + surface.navMeshData.rotation * b.center;
-            var filter = new NavMeshQueryFilter { agentTypeID = surface.agentTypeID, areaMask = NavMesh.AllAreas };
-            // Triangulation is scene-wide, so sample first to make sure this agent has a mesh.
-            if (!NavMesh.SamplePosition(centre, out NavMeshHit _, Mathf.Max(b.extents.magnitude, 10f), filter))
+
+            // Triangulation is scene-wide, so the other surfaces are taken out while this one is counted.
+            List<NavMeshSurface> others = Object.FindObjectsByType<NavMeshSurface>(FindObjectsSortMode.None)
+                                                .Where(s => s != surface && s.isActiveAndEnabled && s.navMeshData != null)
+                                                .ToList();
+            foreach (NavMeshSurface other in others)
             {
-                return 0;
+                other.RemoveData();
             }
+
+            bool added = false;
+            if (!surface.isActiveAndEnabled)
+            {
+                surface.AddData();
+                added = true;
+            }
+
             NavMeshTriangulation tri = NavMesh.CalculateTriangulation();
+
+            if (added)
+            {
+                surface.RemoveData();
+            }
+            foreach (NavMeshSurface other in others)
+            {
+                other.AddData();
+            }
             return tri.indices != null ? tri.indices.Length / 3 : 0;
         }
 
