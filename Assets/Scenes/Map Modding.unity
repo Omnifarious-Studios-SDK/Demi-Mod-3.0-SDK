@@ -8,8 +8,8 @@ OcclusionCullingSettings:
     smallestOccluder: 5
     smallestHole: 0.25
     backfaceThreshold: 100
-  m_SceneGUID: 00000000000000000000000000000000
-  m_OcclusionCullingData: {fileID: 0}
+  m_SceneGUID: a41768393e79a764b97ff5d84fc8ade3
+  m_OcclusionCullingData: {fileID: 36300000, guid: d76ddeb4cc988524098fc6aa84918b7e, type: 2}
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
@@ -5649,6 +5649,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Climbable Cube (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5595358671340321786, guid: 1497d84042555514c9e24d41c8885ba4, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 19
+      objectReference: {fileID: 0}
     - target: {fileID: 6087687822316299245, guid: 1497d84042555514c9e24d41c8885ba4, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
@@ -5681,7 +5685,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 65
+  m_StaticEditorFlags: 83
   m_IsActive: 1
 --- !u!64 &1923085714
 MeshCollider:
@@ -6522,6 +6526,10 @@ PrefabInstance:
     - target: {fileID: 5595358671340321786, guid: 1497d84042555514c9e24d41c8885ba4, type: 3}
       propertyPath: m_Name
       value: Climbable Cube
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595358671340321786, guid: 1497d84042555514c9e24d41c8885ba4, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 6087687822316299245, guid: 1497d84042555514c9e24d41c8885ba4, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
