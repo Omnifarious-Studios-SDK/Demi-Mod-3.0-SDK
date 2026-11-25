@@ -30,10 +30,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5146818364684843659}
-  - {fileID: 3908757139302705771}
-  - {fileID: 4111774811825392040}
-  - {fileID: 1509053698949100200}
+  - {fileID: 1641787226216961599}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4794280097729007361
@@ -76,12 +73,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3896621383084940963}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -0.15699995, z: 0.3613}
   m_LocalScale: {x: 1, y: 1, z: 1.7786}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5480650980994774476}
+  m_Father: {fileID: 1641787226216961599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4761136742027324388
 MeshFilter:
@@ -108,6 +105,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -129,9 +131,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &4620771445074714153
 BoxCollider:
@@ -181,12 +185,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4408054405215022804}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -1.157, z: 0.3613}
   m_LocalScale: {x: 1.4625, y: 1, z: 1.7786}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5480650980994774476}
+  m_Father: {fileID: 1641787226216961599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1052948530234333682
 MeshFilter:
@@ -213,6 +217,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -234,9 +243,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &4437195295743523826
 BoxCollider:
@@ -291,7 +302,7 @@ Transform:
   m_LocalScale: {x: 0.8, y: 0.8125, z: 0.8893}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5480650980994774476}
+  m_Father: {fileID: 1641787226216961599}
   m_LocalEulerAnglesHint: {x: 33.442, y: 0, z: 0}
 --- !u!33 &4403866239917888347
 MeshFilter:
@@ -318,6 +329,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -339,9 +355,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &4964998778306779582
 BoxCollider:
@@ -364,6 +382,41 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &6055464237480952732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1641787226216961599}
+  m_Layer: 0
+  m_Name: Stand-in
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1641787226216961599
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6055464237480952732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.3205448, z: 0.14174975}
+  m_LocalScale: {x: 1.9377779, y: 1.2212099, z: 1.0448986}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5146818364684843659}
+  - {fileID: 3908757139302705771}
+  - {fileID: 4111774811825392040}
+  - {fileID: 1509053698949100200}
+  m_Father: {fileID: 5480650980994774476}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7152265063789432183
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,10 +446,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.23283814, y: -0, z: -0, w: 0.9725155}
   m_LocalPosition: {x: 0, y: 0.225, z: -0.115}
-  m_LocalScale: {x: 1, y: 0.77198, z: 1.7786}
+  m_LocalScale: {x: 1, y: 0.7719799, z: 1.7785999}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5480650980994774476}
+  m_Father: {fileID: 1641787226216961599}
   m_LocalEulerAnglesHint: {x: 26.928, y: 0, z: 0}
 --- !u!33 &3281648480874138940
 MeshFilter:
@@ -423,6 +476,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -444,9 +502,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &3763283353780679860
 BoxCollider:
