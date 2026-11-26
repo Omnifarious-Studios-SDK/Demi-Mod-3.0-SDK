@@ -157,6 +157,15 @@ namespace DemiMod.EditorTools
 
         public static string Apply(Plan plan)
         {
+            // Check the whole download first, so an incomplete one never leaves the project half updated.
+            var missing = plan.actions
+                .Where(a => (a.kind == ActionKind.Add || a.kind == ActionKind.Replace || a.kind == ActionKind.KeepEdited) && !a.entry.folder)
+                .Where(a => !SafeExists(Path.Combine(plan.sourceRoot, a.entry.path)))
+                .Select(a => a.entry.path).ToList();
+            if (missing.Count > 0)
+                throw new Exception("The downloaded SDK is incomplete (" + missing.Count + " files missing, for example " + missing[0]
+                    + "). Nothing was changed. Download the release again.");
+
             string backup = Path.Combine(plan.projectRoot, "DemiModUpdateBackups", DateTime.Now.ToString("yyyy-MM-dd_HHmmss") + "_" + plan.incoming.version);
             int done = 0;
             foreach (var a in plan.actions)
