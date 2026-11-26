@@ -266,15 +266,42 @@ namespace DemiMod.EditorTools
             return lines;
         }
 
-        // Unzips a downloaded release into Temp and returns the SDK root inside it (the folder holding Assets).
+        // Unzips a downloaded release into Temp and returns the SDK root (the folder holding Assets). GitHub wraps a
+        // release zip in one long top folder (repository name plus commit id); it is dropped while extracting, which
+        // keeps deep SDK paths under the Windows path length limit.
         public static string ExtractZip(string zipFile)
         {
             string dest = Path.Combine(ProjectRoot, "Temp", "DemiModSdkUpdate");
-            if (Directory.Exists(dest)) Directory.Delete(dest, true);
-            System.IO.Compression.ZipFile.ExtractToDirectory(zipFile, dest);
+            if (Directory.Exists(DemiModSdkManifest.IO(dest))) Directory.Delete(DemiModSdkManifest.IO(dest), true);
+            using (var zip = System.IO.Compression.ZipFile.OpenRead(zipFile))
+            {
+                string wrapper = null;
+                var first = zip.Entries.FirstOrDefault(e => e.FullName.Length > 0);
+                if (first != null && !first.FullName.StartsWith("Assets/"))
+                {
+                    int slash = first.FullName.IndexOf('/');
+                    string candidate = slash > 0 ? first.FullName.Substring(0, slash + 1) : null;
+                    if (candidate != null && zip.Entries.All(e => e.FullName.StartsWith(candidate))) wrapper = candidate;
+                }
+                foreach (var entry in zip.Entries)
+                {
+                    string rel = wrapper != null ? entry.FullName.Substring(wrapper.Length) : entry.FullName;
+                    if (rel.Length == 0) continue;
+                    string target = Path.Combine(dest, rel);
+                    if (rel.EndsWith("/"))
+                    {
+                        SafeDir(target);
+                        continue;
+                    }
+                    SafeDir(Path.GetDirectoryName(target));
+                    using (var input = entry.Open())
+                    using (var output = File.Create(DemiModSdkManifest.IO(target)))
+                    {
+                        input.CopyTo(output);
+                    }
+                }
+            }
             if (Directory.Exists(Path.Combine(dest, "Assets"))) return dest;
-            foreach (string sub in Directory.GetDirectories(dest))
-                if (Directory.Exists(Path.Combine(sub, "Assets"))) return sub;
             throw new Exception("The zip does not contain an SDK project (no Assets folder found).");
         }
 
