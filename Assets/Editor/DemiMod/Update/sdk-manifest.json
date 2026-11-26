@@ -24,20 +24,6 @@
             "folder": false
         },
         {
-            "path": "Assets/AddressableAssetsData/Android",
-            "guid": "6cd60d38079e33441b0eb2b40490c8a0",
-            "hash": "",
-            "metaHash": "5f609510a3e77bf73255965de61d2d74",
-            "folder": true
-        },
-        {
-            "path": "Assets/AddressableAssetsData/Android/addressables_content_state.bin",
-            "guid": "dcfe945816c978642963e6238d633252",
-            "hash": "fad6c2836053174c359d7ea9478db90d",
-            "metaHash": "f1658ac4288365c841bf3f2ccaa44003",
-            "folder": false
-        },
-        {
             "path": "Assets/AddressableAssetsData/AssetGroupTemplates",
             "guid": "349bb0230d50c074883ddeda7466c24f",
             "hash": "",
@@ -147,20 +133,6 @@
             "guid": "9de2b68c02a34794f9a9250bf1b0f2e3",
             "hash": "fa19bdcbd9c0b0d6b22df2da5ef940a6",
             "metaHash": "9b6537396da297ce889217763c66eb55",
-            "folder": false
-        },
-        {
-            "path": "Assets/AddressableAssetsData/Windows",
-            "guid": "9e3a78cad61750b4181cdc27b116844c",
-            "hash": "",
-            "metaHash": "fd9dcf073e10f2813f96d4a6ca624fc3",
-            "folder": true
-        },
-        {
-            "path": "Assets/AddressableAssetsData/Windows/addressables_content_state.bin",
-            "guid": "908563319d0d53d42bbd9ebd414e8a5c",
-            "hash": "c9837f168338354d9a012ab447648da7",
-            "metaHash": "47cf2256cb5843d7233bac7fddf2e8c2",
             "folder": false
         },
         {
@@ -1727,7 +1699,7 @@
         {
             "path": "Assets/Editor/DemiMod/Update/DemiModSdkUpdater.cs",
             "guid": "584376a4ce8762f4398105310fe3fba6",
-            "hash": "72a2aeef5672fce29bb162b06277da56",
+            "hash": "e53cf0e11b0791fd496209a927dea190",
             "metaHash": "3f1b26d7d1e826b03462e4180bb8ff37",
             "folder": false
         },
@@ -4539,41 +4511,6 @@
             "folder": true
         },
         {
-            "path": "Assets/Plugins/mod.io/Modio/Additional Packages/modio-EpicGames.unitypackage",
-            "guid": "07a82bae0b2d9d846b02888d3121b106",
-            "hash": "1e2ebeca941a639da565500880627f31",
-            "metaHash": "5168270199229b300abec599b5b511c0",
-            "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Modio/Additional Packages/modio-facepunch.unitypackage",
-            "guid": "b42b8d15e2b1095429ffaf3a97f5cdfc",
-            "hash": "9ccb7ada138f9591720fadac6c370c37",
-            "metaHash": "e92c61161d012f52812b50f874d4353a",
-            "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Modio/Additional Packages/modio-gog.unitypackage",
-            "guid": "67c851d9cc9ba8348a76c2be7feabb11",
-            "hash": "5a1cca1ea0c0a734be2d0ae3cf33d3e7",
-            "metaHash": "fec92b2adbb02cb29ea505e9243830b6",
-            "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Modio/Additional Packages/modio-oculus.unitypackage",
-            "guid": "394e697aaf40d5d4faa292e7464682c3",
-            "hash": "3050a73084b048f395fd6d616b7562ca",
-            "metaHash": "e91df2a45f4764ca22c4d652ea06cca6",
-            "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Modio/Additional Packages/modio-steamworks.unitypackage",
-            "guid": "9ad91eeccf54493418a541d52a50828b",
-            "hash": "6bd1889c13b6354d31baa19c26785a4d",
-            "metaHash": "3eb742fb1afbebf353deb5227ba44ccf",
-            "folder": false
-        },
-        {
             "path": "Assets/Plugins/mod.io/Modio/AssemblyInfo.cs",
             "guid": "30b10bb6e50f4125aa9f8a8aac9592dd",
             "hash": "51cc106d7629ce1f2c93946de31160a4",
@@ -5411,13 +5348,6 @@
             "guid": "fc32a7aa59084bae8d5ec6d0c06ba359",
             "hash": "",
             "metaHash": "5b7ef60c2dd6d943e9b8c8e6fd260410",
-            "folder": true
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Modio/Platforms/GOG",
-            "guid": "0410abbd18b682a47b2024502aced712",
-            "hash": "",
-            "metaHash": "3d4395306cfed8e0be9d11af29c8e385",
             "folder": true
         },
         {
@@ -6345,13 +6275,6 @@
             "folder": true
         },
         {
-            "path": "Assets/Plugins/mod.io/Unity/Additional Packages/modio-ui.unitypackage",
-            "guid": "a02a81f46d9eb724a9b890cc4bd0661e",
-            "hash": "1279490749a5bef4faf499a8fb021c5a",
-            "metaHash": "f2739ff50f35ebdbd91aec9236514a43",
-            "folder": false
-        },
-        {
             "path": "Assets/Plugins/mod.io/Unity/AotTypeEnforcer.cs",
             "guid": "edc120dba10b4885848ad9e5d66c7ccc",
             "hash": "ecdff517d6a0e94cf06dd864d9ff94d8",
@@ -6476,13 +6399,6 @@
             "hash": "e12768e3f8a10969f03622e8378a47a3",
             "metaHash": "82df6659f9046102cade1ecd57f61874",
             "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Unity/Examples/GOG",
-            "guid": "0b5178589c5f46041975e5e6e8d964a1",
-            "hash": "",
-            "metaHash": "584ca103379dd1eb596acb234e437eab",
-            "folder": true
         },
         {
             "path": "Assets/Plugins/mod.io/Unity/Examples/GooglePlayGames",
@@ -6665,13 +6581,6 @@
             "hash": "18b0340a8f1eb52ba434a24e4b681f13",
             "metaHash": "92655fff8be0d84a9b95c9356dbccafe",
             "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Unity/Examples/Steam",
-            "guid": "ef17191f650002940b5abe7e346ae1c1",
-            "hash": "",
-            "metaHash": "cc19dc86bdd54e55b00bed287b06323a",
-            "folder": true
         },
         {
             "path": "Assets/Plugins/mod.io/Unity/ImageCacheTexture2D.cs",
@@ -6875,13 +6784,6 @@
             "hash": "7956a4cd6d62526925873c9f3910885f",
             "metaHash": "42a2c7d8267ca4ecc37fa96d1ae2c77d",
             "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Unity/Platforms/PlayStation",
-            "guid": "aff6e06c6323d6f4cae7b78745aaaaa7",
-            "hash": "",
-            "metaHash": "2d8c8aa5dddef557b0fedd78a986458d",
-            "folder": true
         },
         {
             "path": "Assets/Plugins/mod.io/Unity/Settings",
@@ -7183,13 +7085,6 @@
             "hash": "",
             "metaHash": "a14878f64776b99c22aa973df7fd125f",
             "folder": true
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Unity/UI/InputPackages/modio-ui-input-system.unitypackage",
-            "guid": "ce8665c1465a3104eab0920025b00a33",
-            "hash": "8a7b276078940ac488395e8d19d0a8f7",
-            "metaHash": "c6147e7c07e2deae4f648316f706da37",
-            "folder": false
         },
         {
             "path": "Assets/Plugins/mod.io/Unity/UI/ModioUI.asmdef",
@@ -9899,13 +9794,6 @@
             "hash": "631d842436d1fdf458917905d5b84bb5",
             "metaHash": "ef3379c9ff9e19b7c3dade7d4ae5011b",
             "folder": false
-        },
-        {
-            "path": "Assets/Plugins/mod.io/Unity/UI/Sprites/Icons/New Icons",
-            "guid": "f464110ed2fed5948971fe5b6a58e6f8",
-            "hash": "",
-            "metaHash": "aed492c8ed262ec6afa0d3c80fc988f9",
-            "folder": true
         },
         {
             "path": "Assets/Plugins/mod.io/Unity/UI/Sprites/Icons/Platform Icons",
@@ -13891,13 +13779,6 @@
             "folder": true
         },
         {
-            "path": "Assets/Samples/Addressables",
-            "guid": "8bebf909192563c4aac8db99778cf333",
-            "hash": "",
-            "metaHash": "95b4adf8215b4fef6f8f10ebb14e67b8",
-            "folder": true
-        },
-        {
             "path": "Assets/Scenes",
             "guid": "6ea315d0fd7389c41b19996891e99ae3",
             "hash": "",
@@ -14442,13 +14323,6 @@
             "hash": "ae3cf8f2286fe5839c19d5d93baa6a21",
             "metaHash": "84960e432c6ca2fd4258c35a0bc4b8bd",
             "folder": false
-        },
-        {
-            "path": "Assets/StreamingAssets",
-            "guid": "d4c5bda4c978ba540aaa8d8c5a75892b",
-            "hash": "",
-            "metaHash": "11199864f650c58333a4708acf3f08f8",
-            "folder": true
         },
         {
             "path": "Assets/TextMesh Pro",
@@ -15617,20 +15491,6 @@
             "guid": "23fdd902484fb6b4c94ba235ba4eb612",
             "hash": "",
             "metaHash": "694d806fdbe0afd9f29735f13339ca19",
-            "folder": true
-        },
-        {
-            "path": "Assets/XR/Loaders",
-            "guid": "22be72df6aa59594d8b6a6299b9269d4",
-            "hash": "",
-            "metaHash": "25d125b86caec187d67a55b9dd5232e3",
-            "folder": true
-        },
-        {
-            "path": "Assets/XR/Settings",
-            "guid": "f0989a60d2087e54f81c5d007f9905fc",
-            "hash": "",
-            "metaHash": "fa8ddf09b9346804cc62e9d147248f5e",
             "folder": true
         },
         {
