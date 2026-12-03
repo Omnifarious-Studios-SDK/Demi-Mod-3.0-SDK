@@ -1,6 +1,6 @@
 {
-    "version": "3.0.1",
-    "created": "2026-11-26",
+    "version": "3.0.2",
+    "created": "2026-12-03",
     "files": [
         {
             "path": "Assets/AddressableAssetsData",
@@ -1706,7 +1706,7 @@
         {
             "path": "Assets/Editor/DemiMod/Update/sdk-previous-files.txt",
             "guid": "ee5bb275b503c194b8fa6962f8dd395c",
-            "hash": "97028e42c821e29a449812e315a40674",
+            "hash": "45605936b77922a8e9103c4cbc73a858",
             "metaHash": "ab7b21f2b3b7745ffa2ecc921a0ec770",
             "folder": false
         },
@@ -13268,6 +13268,328 @@
             "folder": false
         },
         {
+            "path": "Assets/Props/Voxel Buildings",
+            "guid": "3b1298578039f9e4ab48d30ad259d18e",
+            "hash": "",
+            "metaHash": "129ac3ba847fd4c65a540d9f78123c22",
+            "folder": true
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes",
+            "guid": "f3b8a47934baa7f46921bc853c4fb957",
+            "hash": "",
+            "metaHash": "45255bfba3ccc39648791c0f6749f135",
+            "folder": true
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Art Deco Spire Placeholder Mesh.asset",
+            "guid": "ecd318d4490944c4da86d687ddb08727",
+            "hash": "50275a897cc91d4e5368aaaf455c205a",
+            "metaHash": "c7d9a3ee943555f016cb5d0484ea50b3",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Banded Office Slab Placeholder Mesh.asset",
+            "guid": "3a7c1ae316c967742b010f2d0142ad16",
+            "hash": "e647cddd5702a1931edf4698fd99b8d0",
+            "metaHash": "3e412d7baf65da2610018c3bbb0d94c6",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Banded Office Tower Placeholder Mesh.asset",
+            "guid": "bb527d6b65c451a449a63169b6d83b8e",
+            "hash": "41059cf1a32204b814d2df376820cf68",
+            "metaHash": "8c2be9e216b700e88d6618699e67ef0c",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Banded U Court Placeholder Mesh.asset",
+            "guid": "8a5aa541b119f484596892366cf2f770",
+            "hash": "e2671ab9cfb35d8f26f205c145e2c6ac",
+            "metaHash": "6aa4518cacdb003668e55163e27c50ee",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Brick Courtyard Block Placeholder Mesh.asset",
+            "guid": "d2dfcac289ff10445bb9cb34a61eaaf4",
+            "hash": "20d239a888f5909af761e0fd84ba28eb",
+            "metaHash": "6d31efe6ddcee886be1b522cb7397c1e",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Brick Loft Warehouse Placeholder Mesh.asset",
+            "guid": "5cb2bee48b7191340887092eb7bf765e",
+            "hash": "3de1a9a31e607a26d9bb9a27001ce639",
+            "metaHash": "b08bee7243a4c70efdf85c7fd182382b",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Brick Tenement Placeholder Mesh.asset",
+            "guid": "23114167975664b41914fb9dbef8924f",
+            "hash": "a7552f14200c42f82fec0f2de05af675",
+            "metaHash": "d41d4a43d7dc6da973f95212eeba9333",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Brick Tenement Tall Placeholder Mesh.asset",
+            "guid": "4f1ccdb7ee9da7948b08e78d7f71dbe6",
+            "hash": "679f88465e24f9d8736326e9687ef046",
+            "metaHash": "30dd3cd530ba5dfe9cdcaec3984d7533",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Brutalist Slab Placeholder Mesh.asset",
+            "guid": "91e364b98ddc74c48a7bd607d083eab0",
+            "hash": "de26758733631d5e8360215438ebda7f",
+            "metaHash": "61ed0a651dc057ad89f8052778d33112",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass L Tower Placeholder Mesh.asset",
+            "guid": "36eea45e41c48e14882101f1f5cacf8a",
+            "hash": "bf8313d3b6abd7d9950d55f258943fc2",
+            "metaHash": "19991f2a4fe39d044e0b0fd15f34cb4f",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass Office Slab Placeholder Mesh.asset",
+            "guid": "25b50a72344ad6b46b89b7d3057cf71d",
+            "hash": "f1af61fa134055724e6304528c261227",
+            "metaHash": "a4cbb95daacaa9044c1608a9760caaa1",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass Office Slab Wide Placeholder Mesh.asset",
+            "guid": "cfc13962078965640b12ee058987cfab",
+            "hash": "ab29a8d58749f45b38b71467f28e6d12",
+            "metaHash": "913463597d848568d9d46582eb6a6efb",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass Office Tower Placeholder Mesh.asset",
+            "guid": "6288ccd12f78e724da67ab2c487c489e",
+            "hash": "54c911f1d282be2d499db9642f3ea4c9",
+            "metaHash": "efe44f3c7a56b3b3cea468c5ee660fb7",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass Office Tower Wide Placeholder Mesh.asset",
+            "guid": "e27dcb7afcadfc34a8ae1464a3ee9158",
+            "hash": "2b47e200b3be129c32a6a5a88ceab537",
+            "metaHash": "d6014b46f8f3c72baec26becef8ba326",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass Stack Tower Placeholder Mesh.asset",
+            "guid": "2d0d3667fdce4b047bab1faaae9d0547",
+            "hash": "d9560c61b6b0c14460ad484baad491e6",
+            "metaHash": "fd01fb8f2a8681ca228c1c196c6ac192",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Glass T Tower Placeholder Mesh.asset",
+            "guid": "0c074887c8bcf764baec9328bca8d1ac",
+            "hash": "7ef5a9ec3356d99f2295686af1392f7a",
+            "metaHash": "d12661d0092fea7e8be52f49fa9c4a4b",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Low Office Block Placeholder Mesh.asset",
+            "guid": "f683672c406748e44b69c69b37e81018",
+            "hash": "92639a737336230277c3d7cbd87f2a6a",
+            "metaHash": "79716437d7b124e79edee16828ea9af8",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Modern Residential Tower Placeholder Mesh.asset",
+            "guid": "4b3b2b2ccceabe44bb89cfbf52910c15",
+            "hash": "83b2f61ac57b6ccf065e6bf15a97c66d",
+            "metaHash": "530ff1170dffe5596f9e90a76ad2e037",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Red Brick Walk-up Placeholder Mesh.asset",
+            "guid": "cddbff10c98457b449721e95451ef6c5",
+            "hash": "393bc8ad824ac01db0910908c108f59a",
+            "metaHash": "2c5b46a2ede4a92760de4359edc83df2",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel Tan Brick Tower Placeholder Mesh.asset",
+            "guid": "d4e4b6c37e0ae054695dd0dcd6ef9612",
+            "hash": "702ca54e1c3c816d7f30ee19e7ff879a",
+            "metaHash": "2cccdfbc4bbcc9d9d39504e6f5b90334",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Meshes/Voxel White Brick Apartments Placeholder Mesh.asset",
+            "guid": "3cc7e88fc3bcf3a428bd62f67ece3662",
+            "hash": "c3988a50ebfcc5135c25506affb48333",
+            "metaHash": "9439e493f9eb6a26eb1c93e98cd57399",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Art Deco Spire - Placeholder.prefab",
+            "guid": "b75cc3b0a63c9734e852ed425dcb1202",
+            "hash": "a1a83c3e7065a71d50560de5b973bd3a",
+            "metaHash": "2b54d8097d7f8a29537288c5b9a859fe",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Banded Office Slab - Placeholder.prefab",
+            "guid": "31c88cffe059ee34bb0542a47ee22490",
+            "hash": "934fc8900793544b55ed6f8393cc41ff",
+            "metaHash": "1fd2c181a295f27204bb223c2d726f9b",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Banded Office Tower - Placeholder.prefab",
+            "guid": "eba204256a852cd48aa18399ce63d6a0",
+            "hash": "3404961f6491881726dfa02717d0bfef",
+            "metaHash": "18ab0d0a93f258a24e217ad2fcf37189",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Banded U Court - Placeholder.prefab",
+            "guid": "1f7d9eb2c5ec07a4ab1bce3ffbefe20d",
+            "hash": "6aa9aa8260d30d64c58f04d2ad863878",
+            "metaHash": "ef3052ab3c94440f9370140027c8fb69",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Brick Courtyard Block - Placeholder.prefab",
+            "guid": "7bbc918ae6f36f24185b323346efc349",
+            "hash": "045ab9a3acfa358044ebe55b32ed11eb",
+            "metaHash": "4cbf98f63eb0cfefc59a51fffee93dd0",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Brick Loft Warehouse - Placeholder.prefab",
+            "guid": "0004b4fac13da234f96cd4448b45d6cb",
+            "hash": "173ab162613a9fde3352314da21cb128",
+            "metaHash": "b371ee586e9dcd95fe6e54a8c9a453d5",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Brick Tenement - Placeholder.prefab",
+            "guid": "b0e7e1ead8d55fd4196d48652d3d3b4b",
+            "hash": "af50e0d1bdbdde6697ae46b30df568b9",
+            "metaHash": "94a1134fdf7bbdfc983dff141beee814",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Brick Tenement Tall - Placeholder.prefab",
+            "guid": "78d33e482fdac4a4a9725b58a51f30c1",
+            "hash": "e7350766e4e9bf55066cd662a34c9b59",
+            "metaHash": "9e52309c0bad653967ca48d923538cbd",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Brutalist Slab - Placeholder.prefab",
+            "guid": "e865b39ef09c00c4cb256a66c49ac864",
+            "hash": "c8ab7321569d4f8df40cc55d16bc82e6",
+            "metaHash": "eaf8ebb676fbf9f79df140b6cf4292b3",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass L Tower - Placeholder.prefab",
+            "guid": "03ff98d7cb64ee948b8facfc86604706",
+            "hash": "52c1a14218d1f860ee9c8715da3fb928",
+            "metaHash": "179c00678c8f284b7b5a941102ae6715",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass Office Slab - Placeholder.prefab",
+            "guid": "f65cd70f31ee31043ae3800a6ec876f5",
+            "hash": "bfbd2dbf073f24985ec61deaa6360fa7",
+            "metaHash": "9b87ad02c44c09863a7a9a8ee5248dff",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass Office Slab Wide - Placeholder.prefab",
+            "guid": "56e97a1120d5778469f4613d8105b879",
+            "hash": "86adb12567d213f62f1ff3dbdff08637",
+            "metaHash": "6c6147e58dea712cef9b8f67ca3a698d",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass Office Tower - Placeholder.prefab",
+            "guid": "3e8b40b2b6e8dcc4b92aa8b291b7d0e1",
+            "hash": "fa88de9c57614982b2075721192cf00e",
+            "metaHash": "0a0ad25ba3bb6d8430f2570e4a9fa26e",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass Office Tower Wide - Placeholder.prefab",
+            "guid": "7b7798e8d9e79374b960e4a15342c6dc",
+            "hash": "4f61db6413a79480589c22ecfd2e1826",
+            "metaHash": "8ec1d3012c5ac74ea491f0910efe44e5",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass Stack Tower - Placeholder.prefab",
+            "guid": "fb71e30227be660439a340554ba4f3b5",
+            "hash": "c8895398976e915e1a0b008ec37c4f36",
+            "metaHash": "b387f23b2f2c23fd10a1fda9d7ab9743",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Glass T Tower - Placeholder.prefab",
+            "guid": "22c9a0dac90486f4caf33b16c6645060",
+            "hash": "588517d513aad5b11ddecc744e060137",
+            "metaHash": "bbb1700ca9badd26c14aa82b61838dec",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Low Office Block - Placeholder.prefab",
+            "guid": "9036954ce513939409d07c873ae0f633",
+            "hash": "dd862f434903eeae0910f3158e15d1d2",
+            "metaHash": "b76c96d5f414ae58952ed2b96dda5227",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Modern Residential Tower - Placeholder.prefab",
+            "guid": "cc839bdd06ca458479cf206bdaec5e35",
+            "hash": "4374368bcebc20728a375a2ad141d2dd",
+            "metaHash": "f646916399e8aa1f34c22bde1fb61ad8",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Red Brick Walk-up - Placeholder.prefab",
+            "guid": "d05a9fcb6f0bde149b7044e2ba0d9d52",
+            "hash": "1d60ade43371e104280058d9b04d6fcd",
+            "metaHash": "bd80f16b2be038c4aa3c0d894d11f3c7",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - Tan Brick Tower - Placeholder.prefab",
+            "guid": "aae0efdb2036f4545b3af6a98e0d0f83",
+            "hash": "7195daef27412c954939a89c0a3cf6f5",
+            "metaHash": "0be51d8472e1c7e8de6b8b16070df380",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building - White Brick Apartments - Placeholder.prefab",
+            "guid": "c27aaba36696c9b428f778a7088ada5b",
+            "hash": "2c77fdb520743840b5779fe913ad331d",
+            "metaHash": "293780560e5fa9c608e91cd31063b520",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building Placeholder Colors.png",
+            "guid": "b1bfb0cab4b3025469923436146685d8",
+            "hash": "a35855590b1f36c88e7cac76a1fc3784",
+            "metaHash": "627eee8a2e1da5a2aef0263de1db70b6",
+            "folder": false
+        },
+        {
+            "path": "Assets/Props/Voxel Buildings/Voxel Building Placeholder.mat",
+            "guid": "957a6cfa77f752942831c9cb153cecf2",
+            "hash": "f2fca7cd67838d891aadc2e1b0a40780",
+            "metaHash": "d101a5f4f27ea7f2660d825adb7f54dc",
+            "folder": false
+        },
+        {
             "path": "Assets/Props/Wooden Barrel - Placeholder.prefab",
             "guid": "5bdf6e4060fbafb4587cfd405b9ec481",
             "hash": "bd102b2e2ba4657c986bb51d3c257a53",
@@ -14005,7 +14327,7 @@
         {
             "path": "Assets/Scripts/Demigod/DemigodProp.cs",
             "guid": "8b39bb29e99bcff42b2ed23ba06d07a3",
-            "hash": "b924a2387ba1f4dc89e6e783902481ba",
+            "hash": "431154cd68944a3a5878e5f94149dcd9",
             "metaHash": "fe9fc6d8e9c307d8f8587e76b6e6835e",
             "folder": false
         },
@@ -14084,6 +14406,20 @@
             "guid": "34990822f5f3d694bb87f66bf4b7fa3c",
             "hash": "b375d1276ba4b9a9e45a7aeed498460c",
             "metaHash": "a141d84608c7d8b1427f323d7102136d",
+            "folder": false
+        },
+        {
+            "path": "Assets/Scripts/Demigod/HVRGrabbableChildPlaceHolder.cs",
+            "guid": "f011f0333c51c9645a1d534e01463e85",
+            "hash": "a50cbaab698808bbb6a0e1bb026a187e",
+            "metaHash": "265469e8e01624210f160696f1911695",
+            "folder": false
+        },
+        {
+            "path": "Assets/Scripts/Demigod/HVRGrabbablePlaceHolder.cs",
+            "guid": "a9203707cd9231048a8dfd98f2e45c8c",
+            "hash": "f2455fd8618737a89702daeef7fc9cb1",
+            "metaHash": "e9cbc1518b409310ef202c97191f6e28",
             "folder": false
         },
         {
@@ -14187,7 +14523,7 @@
         {
             "path": "Assets/Scripts/Demigod/PlayerAvatar.cs",
             "guid": "12a10267177602c4e8751219ff16eb93",
-            "hash": "d6493afdb1d390e07522928ec2fb1a2d",
+            "hash": "ffc3a44bc7bab6870f1b66344a81b05b",
             "metaHash": "62a87234b3b163a98f4b85c941c7a9da",
             "folder": false
         },
@@ -14201,7 +14537,7 @@
         {
             "path": "Assets/Scripts/Demigod/SceneController.cs",
             "guid": "6c48f4c10b65a004ebb0c272e01c8782",
-            "hash": "153064d20a3f77045dbc0c16b076c7d2",
+            "hash": "3c2716d064744ab05d1f8f196e76bd19",
             "metaHash": "962b343406f3bb7c2871c306c7a8be0d",
             "folder": false
         },
@@ -16939,6 +17275,10 @@
         {
             "name": "com.unity.timeline",
             "version": "1.8.13"
+        },
+        {
+            "name": "com.unity.toonshader",
+            "version": "0.15.0-preview"
         },
         {
             "name": "com.unity.ugui",
