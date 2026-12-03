@@ -194,6 +194,82 @@ public class PlayerAvatar : MonoBehaviour
     
     public List<UnityEvent> OnLeftLightningPowerSetActivatedEvents = new List<UnityEvent>();
     public List<UnityEvent> OnRightLightningPowerSetActivatedEvents = new List<UnityEvent>();
+
+    // Tentacle power set
+    public List<UnityEvent> OnLeftTentaclePowerSetActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightTentaclePowerSetActivatedEvents = new List<UnityEvent>();
+
+    [LargeHeader("Ability Events")]
+    // Fired by the local player's powers when an ability is used.
+    public List<UnityEvent> OnLeftTentacleGrabActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightTentacleGrabActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftTentacleStrikeActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightTentacleStrikeActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftLightningStreamActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightLightningStreamActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnLeftLightningStreamDeactivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightLightningStreamDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftCallLightningActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightCallLightningActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftLightningBladeActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightLightningBladeActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnLeftLightningBladeDeactivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightLightningBladeDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftEarthGunSummonActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightEarthGunSummonActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftEarthGunFireActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightEarthGunFireActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftEarthCannonSummonActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightEarthCannonSummonActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftEarthCannonLaunchActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightEarthCannonLaunchActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftRockGauntletActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightRockGauntletActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnLeftRockGauntletDeactivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightRockGauntletDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnEnergyArmorActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnEnergyArmorDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnEnergyMechActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnEnergyMechDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftSonicTrailActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightSonicTrailActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnLeftSonicTrailDeactivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightSonicTrailDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftSonicLoopActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightSonicLoopActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftTimePunchActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightTimePunchActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftTimeMarkDetonateActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightTimeMarkDetonateActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftArmTornadoActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightArmTornadoActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftQuickDashActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightQuickDashActivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnLeftStretchBigFistActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightStretchBigFistActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnLeftStretchBigFistDeactivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnRightStretchBigFistDeactivatedEvents = new List<UnityEvent>();
+
+    public List<UnityEvent> OnStretchBalloonActivatedEvents = new List<UnityEvent>();
+    public List<UnityEvent> OnStretchBalloonDeactivatedEvents = new List<UnityEvent>();
 }
 
 

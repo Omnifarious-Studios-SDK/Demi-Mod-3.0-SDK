@@ -759,7 +759,7 @@ PlayerSettings:
     QNX: 
     Server: 
     Stadia: 
-    Standalone: ENABLE_JSON_CATALOG
+    Standalone: ENABLE_JSON_CATALOG;UNITY_PIPELINE_URP
     VisionOS: 
     WebGL: 
     Windows Store Apps: 

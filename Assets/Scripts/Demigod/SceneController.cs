@@ -12,4 +12,10 @@ public class SceneController : MonoBehaviour
     // Fog and lights aren't stored here. The game reads them from the scene when the map loads.
 
     public List<DemigodProp> propsInScene = new List<DemigodProp>();
+
+    // Only used by maps rebuilt from an older mod. Leave these empty on a new map.
+    [Header("Carried lighting (rebuilt maps only)")]
+    public LightProbes carriedLightProbes;
+    public float[] carriedAmbientProbe;
+    public Cubemap carriedDefaultReflection;
 }
