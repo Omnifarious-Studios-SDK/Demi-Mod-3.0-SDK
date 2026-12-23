@@ -58,6 +58,10 @@ namespace DemiMod.EditorUI
             // The components the game expects
             CheckContract(modType, target, finalPath, issues);
 
+            // Scripts the game does not have are dropped without a message
+            if (modType != DemiModBase.ModType.Map)
+                issues.AddRange(DemiModGameScripts.Check(new[] { target }));
+
             // Shared checks for materials, renderers, colliders and scale
             if (target != null)
                 issues.AddRange(DemiModValidator.Validate(target, DemiModBase.GetModLabel(modType))
@@ -100,6 +104,8 @@ namespace DemiMod.EditorUI
                                        "so without it the mod does nothing."));
                         break;
                     }
+
+                    CheckOnRoot(avatar, target, issues);
 
                     // The game needs these to set up the avatar.
                     var missing = new List<string>();
@@ -162,6 +168,9 @@ namespace DemiMod.EditorUI
                         break;
                     }
 
+                    CheckOnRoot(weapon, target, issues);
+                    CheckWeaponBody(target, issues);
+
                     if (weapon.weaponType == WeaponType.None)
                         issues.Add(Warn("WeaponMod.weaponType is None, so the game has no weapon class to build " +
                                         "this as. Pick the type that matches your model."));
@@ -197,6 +206,12 @@ namespace DemiMod.EditorUI
                     else if (anim.avatar != null && !anim.avatar.isHuman)
                         issues.Add(Err("The enemy's rig is not set to Humanoid."));
 
+                    if (reference != null) CheckOnRoot(reference, target, issues);
+                    if (anim != null && anim.transform.parent != target.transform)
+                        issues.Add(Err($"The Animator is on '{anim.name}', but the game looks for it on the objects directly under " +
+                                       $"'{target.name}'. The enemy would spawn with no body to animate. Put the character model right " +
+                                       "under the top object, the way the Enemy exporter sets it up."));
+
                     if (reference != null) CheckEnemyEyes(reference, target, issues);
                     break;
                 }
@@ -223,6 +238,70 @@ namespace DemiMod.EditorUI
                         issues.Add(Warn(warning));
                     break;
                 }
+            }
+        }
+
+        /// <summary>The game reads the mod's main component from the top object only.</summary>
+        static void CheckOnRoot(Component main, GameObject target, List<DemiModIssue> issues)
+        {
+            if (main.gameObject == target) return;
+            issues.Add(Err($"{main.GetType().Name} is on '{main.name}', but the game only looks at the top object ('{target.name}'), so " +
+                           "the mod would load and do nothing. Save the prefab from the object that carries it."));
+        }
+
+        /// <summary>
+        /// Whether the weapon can be held and thrown: a Rigidbody on the top object that is free to move, and no mesh
+        /// colliders that a moving object cannot use.
+        /// </summary>
+        static void CheckWeaponBody(GameObject target, List<DemiModIssue> issues)
+        {
+            var body = target.GetComponent<Rigidbody>();
+            if (body == null)
+                issues.Add(Err("No Rigidbody on the top object, so in game the weapon would hang in the air like part of the level. " +
+                               "Run Make Weapon again."));
+            else if (body.isKinematic)
+                issues.Add(Fixable(DemiModSeverity.Error,
+                    "The Rigidbody is set to Is Kinematic, so in game the weapon would hang in the air like part of the level.",
+                    "Turn it off", () => EditTarget(target, root =>
+                    {
+                        root.GetComponent<Rigidbody>().isKinematic = false;
+                        return true;
+                    })));
+
+            int concave = target.GetComponentsInChildren<MeshCollider>(true).Count(c => !c.convex && !c.isTrigger);
+            if (concave > 0)
+                issues.Add(Fixable(DemiModSeverity.Error,
+                    $"{concave} Mesh Collider(s) are not Convex. A moving object cannot use those, so the weapon would fall through the " +
+                    "world and could not be grabbed there.",
+                    "Make convex", () => EditTarget(target, root =>
+                    {
+                        foreach (MeshCollider c in root.GetComponentsInChildren<MeshCollider>(true))
+                            if (!c.convex) c.convex = true;
+                        return true;
+                    })));
+        }
+
+        /// <summary>Runs a fix on a scene object, or on the prefab file for a prefab asset.</summary>
+        static bool EditTarget(GameObject target, Func<GameObject, bool> edit)
+        {
+            string path = AssetDatabase.GetAssetPath(target);
+            if (string.IsNullOrEmpty(path))
+            {
+                bool done = edit(target);
+                EditorUtility.SetDirty(target);
+                return done;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                if (!edit(root)) return false;
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                return true;
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
             }
         }
 
@@ -287,6 +366,9 @@ namespace DemiMod.EditorUI
             }
 
             CheckHeroEventPlacement(issues);
+            GameObject[] roots = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().GetRootGameObjects();
+            issues.AddRange(DemiModGameScripts.Check(roots));
+            issues.AddRange(DemiModGameScripts.CheckLayers(roots));
         }
 
         /// <summary>Warns when a mission's start zone or waypoints are out of the player's reach.</summary>
@@ -416,8 +498,111 @@ namespace DemiMod.EditorUI
                                 "adding a Weapon Handle on the grip yourself lets you check the hold in the editor."));
 
             if (weapon.weaponType == WeaponType.AssaultRifle && firearm.stabilizerGrip == null)
-                issues.Add(Warn("Rifles normally have a foregrip for the second hand, and this one has no " +
-                                "Stabilizer Grip."));
+                issues.Add(Warn("This rifle has no Second Hand Grip, so players can only hold it with one hand. Add an empty " +
+                                "child where the second hand goes and assign it on the FirearmMod."));
+            if (firearm.stabilizerGrip != null && !firearm.stabilizerGrip.IsChildOf(target.transform))
+                issues.Add(Err("The Second Hand Grip is not a child of this gun, so it will not move with it."));
+
+            if (firearm.roundsPerMinute > 900f)
+                issues.Add(Warn($"{firearm.roundsPerMinute:F0} rounds per minute is more than the game can keep in the air at " +
+                                "long range, so some far bullets will vanish early. 900 is the most that works everywhere."));
+
+            CheckMagazine(firearm, target, issues);
+            CheckSlide(firearm, target, issues);
+
+            if (!firearm.noCasings && firearm.casingPrefab != null &&
+                firearm.casingPrefab.GetComponentInChildren<MeshFilter>(true) == null)
+                issues.Add(Warn("The Casing has no mesh, so nothing will be seen flying out. Pick a casing model, or clear the " +
+                                "field to use the game's casing."));
+        }
+
+        /// <summary>
+        /// Whether a gun that uses a magazine can be reloaded in game: there is a magazine part with a mesh, it is part of the
+        /// gun, and its seat points out of the gun.
+        /// </summary>
+        static void CheckMagazine(FirearmMod firearm, GameObject target, List<DemiModIssue> issues)
+        {
+            if (!firearm.usesMagazine) return;
+
+            if (firearm.magazineObject == null)
+            {
+                issues.Add(Fixable(DemiModSeverity.Error,
+                    "Uses Magazine is on but no Magazine Part is picked, so in game this gun will fire without ever running " +
+                    "out. Pick the magazine part of your model, or let the button add one (a plain box if the model has none).",
+                    "Add a magazine", () => DemiMod.EditorTools.DemiModFirearmSetup.Fix(target, DemiMod.EditorTools.DemiModFirearmSetup.AddMagazine)));
+                return;
+            }
+
+            Transform part = firearm.magazineObject.transform;
+            if (DemiMod.EditorTools.DemiModFirearmSetup.IsMostOfGun(firearm, part))
+            {
+                issues.Add(Err($"The Magazine Part ('{part.name}') holds most of the gun, so the whole gun would come out as the " +
+                               "magazine. Pick only the magazine."));
+                return;
+            }
+
+            if (!part.IsChildOf(firearm.transform))
+            {
+                issues.Add(Fixable(DemiModSeverity.Error,
+                    $"The Magazine Part ('{part.name}') is not part of this gun, so the game cannot tell where it sits when loaded. " +
+                    "Add it to the gun, placed as it looks when loaded, and pick that copy.",
+                    "Add it to the gun", () => DemiMod.EditorTools.DemiModFirearmSetup.Fix(target, DemiMod.EditorTools.DemiModFirearmSetup.AddMagazine)));
+                return;
+            }
+
+            if (firearm.magazineSeat == null)
+            {
+                issues.Add(Fixable(DemiModSeverity.Warning,
+                    "The gun has no Magazine Seat, so the magazine will slide straight down out of the gun. That is wrong for a " +
+                    "tilted handle or a magazine on the side or top.",
+                    "Place the seat", () => DemiMod.EditorTools.DemiModFirearmSetup.Fix(target, DemiMod.EditorTools.DemiModFirearmSetup.PlaceSeat)));
+            }
+            else if (!firearm.magazineSeat.IsChildOf(firearm.transform))
+            {
+                issues.Add(Err("The Magazine Seat is not a child of this gun, so it will not move with it."));
+            }
+            else if (!FirearmMod.MeasureMagazine(firearm.magazineObject, firearm.magazineSeat, out Bounds box))
+            {
+                issues.Add(Err($"The Magazine Part ('{part.name}') has no mesh, so the player would hold an invisible magazine."));
+            }
+            else
+            {
+                float longest = Mathf.Max(box.size.x, box.size.y, box.size.z);
+                if (longest > 0.6f || longest < 0.02f)
+                    issues.Add(Warn($"The magazine is {longest * 100f:F0} cm long. Check the scale of the Magazine Part."));
+
+                if (firearm.muzzle != null)
+                {
+                    Vector3 center = firearm.magazineSeat.position + firearm.magazineSeat.rotation * box.center;
+                    Vector3 fromBarrel = Vector3.ProjectOnPlane(center - firearm.muzzle.position, firearm.muzzle.forward);
+                    if (fromBarrel.magnitude > 0.01f && Vector3.Dot(firearm.magazineSeat.forward, fromBarrel.normalized) < -0.3f)
+                        issues.Add(Fixable(DemiModSeverity.Error,
+                            "The Magazine Seat points into the gun: its blue arrow has to point the way the magazine comes out.",
+                            "Place the seat", () => DemiMod.EditorTools.DemiModFirearmSetup.Fix(target, DemiMod.EditorTools.DemiModFirearmSetup.PlaceSeat)));
+                }
+
+                if (firearm.magazineSlideDistance > box.size.z * 1.5f)
+                    issues.Add(Warn($"The magazine slides {firearm.magazineSlideDistance * 100f:F0} cm but is only {box.size.z * 100f:F0} cm " +
+                                    "long, so it is picked up well away from the gun. Lower Slide Distance to about how deep it goes in."));
+            }
+
+            if (firearm.clipSize < 1)
+                issues.Add(Err("Magazine Size is 0, so the gun could never fire. Set how many rounds a magazine holds."));
+        }
+
+        static void CheckSlide(FirearmMod firearm, GameObject target, List<DemiModIssue> issues)
+        {
+            if (firearm.usesMagazine && firearm.cockAfterEmptyReload && firearm.slide == null)
+                issues.Add(Warn("Cock After Empty Reload is on but the gun has no Slide, so there is nothing to pull and the game " +
+                                "skips it. Pick the slide or charging handle."));
+            if (firearm.slide == null) return;
+
+            if (firearm.slide == firearm.transform || !firearm.slide.IsChildOf(target.transform))
+                issues.Add(Err("The Slide must be a part inside this gun."));
+            else if ((firearm.gripPoint != null && firearm.gripPoint.IsChildOf(firearm.slide)) ||
+                     (firearm.magazineObject != null && firearm.magazineObject.transform.IsChildOf(firearm.slide)))
+                issues.Add(Err($"The Slide ('{firearm.slide.name}') holds the grip or the magazine, so those would move back with every " +
+                               "shot. Pick only the part that slides."));
         }
 
         /// <summary>

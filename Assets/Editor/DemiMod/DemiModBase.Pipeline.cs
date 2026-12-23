@@ -175,6 +175,10 @@ public static partial class DemiModBase
 
         settings.profileSettings.SetValue(settings.activeProfileId, cfg.localBuildPathKey, buildPath);
 
+        // The game draws both eyes in one pass, so the shaders need that version too.
+        PlayerSettings.stereoRenderingPath = StereoRenderingPath.Instancing;
+        DemiModBothEyesShaders.Reset();
+
         AddressablesPlayerBuildResult result;
         try
         {
@@ -194,6 +198,12 @@ public static partial class DemiModBase
         if (result != null && !string.IsNullOrEmpty(result.Error))
         {
             Debug.LogError($"[DemiModPipeline] Addressables build error for {buildTarget}: {result.Error}");
+            return null;
+        }
+
+        if (!DemiModBothEyesShaders.WriteMarker(buildPath, out string eyesProblem))
+        {
+            Debug.LogError("[DemiModPipeline] Build stopped: " + eyesProblem);
             return null;
         }
 
@@ -261,6 +271,59 @@ public static partial class DemiModBase
         added.Insert(0, manifestEntry);
 
         return added;
+    }
+}
+
+/// <summary>
+/// Checks that a mod's shaders can draw in a headset. Quest and PC VR draw both eyes in one pass, and Unity only builds that
+/// version of a shader when a headset package (com.unity.xr.oculus) is in the project. Without it the mod is drawn from the
+/// wrong view and the sky is black. A small text file next to the bundles tells the game the mod has them.
+/// </summary>
+public sealed class DemiModBothEyesShaders : UnityEditor.Build.IPreprocessShaders
+{
+    // The game looks for this exact file name.
+    public const string Marker = "both-eyes-shaders.txt";
+    const string HeadsetPackage = "com.unity.xr.oculus";
+
+    static int programs;
+    static int bothEyes;
+
+    // Last, so versions other steps remove are not counted.
+    public int callbackOrder => int.MaxValue;
+
+    public static void Reset()
+    {
+        programs = 0;
+        bothEyes = 0;
+    }
+
+    public void OnProcessShader(Shader shader, UnityEditor.Rendering.ShaderSnippetData snippet,
+        IList<UnityEditor.Rendering.ShaderCompilerData> data)
+    {
+        var quest = new UnityEngine.Rendering.ShaderKeyword("STEREO_MULTIVIEW_ON");
+        var pc = new UnityEngine.Rendering.ShaderKeyword("STEREO_INSTANCING_ON");
+        for (int i = 0; i < data.Count; i++)
+        {
+            programs++;
+            if (data[i].shaderKeywordSet.IsEnabled(quest) || data[i].shaderKeywordSet.IsEnabled(pc)) bothEyes++;
+        }
+    }
+
+    /// <summary>Returns false and a reason when the mod would look wrong in a headset. A build that reuses cached shaders
+    /// reports none, so then it checks for the headset package.</summary>
+    public static bool WriteMarker(string buildPath, out string problem)
+    {
+        problem = null;
+        bool package = UnityEditor.PackageManager.PackageInfo.FindForPackageName(HeadsetPackage) != null;
+        if (programs > 0 ? bothEyes == 0 : !package)
+        {
+            problem = "the shaders were built without the version that draws both eyes, so this mod would look wrong in VR. " +
+                      (package ? "Close Unity, delete the Library folder and build again."
+                               : "Add the package " + HeadsetPackage + " in Window > Package Manager (or run the SDK updater) and build again.");
+            return false;
+        }
+        File.WriteAllText(buildPath + "/" + Marker, "Shaders built for both eyes: " + bothEyes + " of " + programs + "\n");
+        return true;
     }
 }
 #endif

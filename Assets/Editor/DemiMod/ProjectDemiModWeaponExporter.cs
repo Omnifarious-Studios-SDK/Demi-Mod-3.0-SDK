@@ -53,6 +53,7 @@ public class ProjectDemiModWeaponExporter : EditorWindow
     private bool showToolsAdvanced;
     private bool showBuildAdvanced;
     private SerializedObject statsObject;
+    private SerializedObject firearmObject;
 
 
     private void Awake()
@@ -215,6 +216,15 @@ public class ProjectDemiModWeaponExporter : EditorWindow
             }
 
             DemiModBase.AddLineAndSpace();
+
+            FirearmMod firearmMod = weaponModScript.GetComponent<FirearmMod>();
+            if (firearmMod != null)
+            {
+                if (firearmObject == null || firearmObject.targetObject != firearmMod)
+                    firearmObject = new SerializedObject(firearmMod);
+                DemiMod.EditorTools.DemiModFirearmModEditor.DrawPanel(firearmMod, firearmObject);
+                DemiModBase.AddLineAndSpace();
+            }
 
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -1006,9 +1016,12 @@ public class ProjectDemiModWeaponExporter : EditorWindow
     public static int AddConvexColliders(GameObject root)
     {
         int added = 0;
+        FirearmMod gun = root.GetComponentInParent<FirearmMod>(true);
+        if (gun == null) gun = root.GetComponentInChildren<FirearmMod>(true);
         foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(true))
         {
             if (mf.sharedMesh == null || mf.GetComponent<Collider>() != null) continue;
+            if (DemiMod.EditorTools.DemiModFirearmSetup.IsLoosePart(gun, mf.transform)) continue;
             Vector3 size = mf.sharedMesh.bounds.size;
             if (Mathf.Min(size.x, Mathf.Min(size.y, size.z)) < 0.002f || mf.sharedMesh.vertexCount < 4)
             {
@@ -1040,7 +1053,8 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         {
             wm.colliders ??= new List<Collider>();
             foreach (Collider c in wm.GetComponentsInChildren<Collider>(true))
-                if (!wm.colliders.Contains(c) && (wm.stabColliders == null || !wm.stabColliders.Contains(c))) wm.colliders.Add(c);
+                if (!DemiMod.EditorTools.DemiModFirearmSetup.IsLoosePart(gun, c.transform) &&
+                    !wm.colliders.Contains(c) && (wm.stabColliders == null || !wm.stabColliders.Contains(c))) wm.colliders.Add(c);
             EditorUtility.SetDirty(wm);
         }
 
@@ -1052,8 +1066,11 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         if(!weaponToModRoot || !weaponModScript)
             return;
         
-        Collider[] colliders = weaponToModRoot.GetComponentsInChildren<Collider>();
-        
+        // Get all colliders and add them to the weaponMod list. A gun's magazine and casing leave it, so theirs stay out.
+        FirearmMod gun = weaponToModRoot.GetComponent<FirearmMod>();
+        Collider[] colliders = weaponToModRoot.GetComponentsInChildren<Collider>()
+            .Where(c => !DemiMod.EditorTools.DemiModFirearmSetup.IsLoosePart(gun, c.transform)).ToArray();
+        weaponModScript.colliders.RemoveAll(c => c != null && DemiMod.EditorTools.DemiModFirearmSetup.IsLoosePart(gun, c.transform));
 
         for (int i = 0; i < weaponModScript.colliders.Count; i++)
         {
@@ -1103,8 +1120,12 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         if(!weaponToModRoot || !weaponModScript)
             return;
         
-        ModPosableGrabPoint[] posableGrabPoints = weaponToModRoot.GetComponentsInChildren<ModPosableGrabPoint>();
-        
+        // Get all ModPosableGrabPoints and add them to the weaponMod list.
+        FirearmMod gun = weaponToModRoot.GetComponent<FirearmMod>();
+        ModPosableGrabPoint[] posableGrabPoints = weaponToModRoot.GetComponentsInChildren<ModPosableGrabPoint>()
+            .Where(p => !DemiMod.EditorTools.DemiModFirearmSetup.IsLoosePart(gun, p.transform)).ToArray();
+
+        // Add the grab points to the weapon if they don't already exist.
         for (int i = 0; i < weaponModScript.modPosableGrabPoints.Count; i++)
         {
             if (weaponModScript.modPosableGrabPoints[i] == null)
@@ -1366,7 +1387,8 @@ public class ProjectDemiModWeaponExporter : EditorWindow
 
         // Combine the whole model so a gun built from parts is read as one shape.
         Mesh mesh = null; Transform meshT = null;
-        Mesh combined = CombineModelMesh(weaponModel.transform);
+        Transform magazine = DemiMod.EditorTools.DemiModFirearmSetup.FindMagazineInModel(weaponModel.transform);
+        Mesh combined = CombineModelMesh(weaponModel.transform, magazine);
         if (combined != null)
         {
             mesh = combined;
@@ -1391,7 +1413,8 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         if (!weaponModScript) weaponModScript = weaponToModRoot.AddComponent<WeaponMod>();
         weaponModScript.weaponType = weaponType;
 
-        if (!weaponToModRoot.TryGetComponent(out FirearmMod firearm))
+        bool newFirearm = !weaponToModRoot.TryGetComponent(out FirearmMod firearm);
+        if (newFirearm)
             firearm = weaponToModRoot.AddComponent<FirearmMod>();
 
         // Work out the muzzle, grip and directions from the mesh, or from the model bounds if that fails.
@@ -1419,7 +1442,7 @@ public class ProjectDemiModWeaponExporter : EditorWindow
             ? Quaternion.LookRotation(wFwd, wUp) : Quaternion.identity;
 
         // Snap the muzzle to the front of the barrel and the grip onto the handle.
-        SnapFirearmMarkersToGeometry(weaponModel.transform, wFwd, wUp, ref wMuzzle, ref wGrip);
+        SnapFirearmMarkersToGeometry(weaponModel.transform, magazine, wFwd, wUp, ref wMuzzle, ref wGrip);
 
         Transform muzzle = EnsureFirearmChild("BulletOrigin");
         muzzle.SetPositionAndRotation(wMuzzle, gunRot);
@@ -1448,8 +1471,8 @@ public class ProjectDemiModWeaponExporter : EditorWindow
             firearm.stabilizerGrip = stab;
         }
 
-        // Default fire settings per type.
-        switch (weaponType)
+        // Default fire settings per type, on a new gun only.
+        if (newFirearm) switch (weaponType)
         {
             case WeaponType.AssaultRifle:
                 firearm.fireMode = FirearmMod.FireMode.Automatic; firearm.roundsPerMinute = 600f; firearm.clipSize = 30; break;
@@ -1457,9 +1480,20 @@ public class ProjectDemiModWeaponExporter : EditorWindow
                 firearm.fireMode = FirearmMod.FireMode.Single; firearm.roundsPerMinute = 300f; firearm.clipSize = 12; break;
         }
 
-        // Magazines aren't supported yet.
+        // Not read by the game (Uses Magazine is what turns ammo on).
         firearm.requiresAmmo = false;
         firearm.requiresChamberedBullet = false;
+
+        // A gun that already uses a magazine but has no seat for it gets one; everything else about it is the creator's.
+        if (firearm.usesMagazine && (firearm.magazineObject == null || firearm.magazineSeat == null))
+            DemiMod.EditorTools.DemiModFirearmSetup.AddMagazine(firearm);
+        else if (newFirearm)
+        {
+            GameObject magazinePart = DemiMod.EditorTools.DemiModFirearmSetup.FindMagazinePart(firearm);
+            if (magazinePart != null)
+                Debug.Log($"[Firearm] This gun has a part called '{magazinePart.name}'. Turn on Uses Magazine to reload with it; " +
+                          "without it the gun never runs out of ammo.");
+        }
 
         // Copy the grip to the WeaponMod too.
         weaponModScript.gripPoint = grip;
@@ -1496,13 +1530,13 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         EditorUtility.SetDirty(weaponToModRoot);
         SceneView.RepaintAll();
         string how = haveGeo ? $"mesh geometry, confidence {geo.confidence:P0}" : "model bounds";
-        Debug.Log($"[Firearm] Set up {weaponType} ({how}). Muzzle, grip and effect points placed. Tune fire settings on the FirearmMod. Leave muzzle flash, sounds and recoil blank to use the game defaults.");
+        Debug.Log($"[Firearm] Set up {weaponType} ({how}). Muzzle, grip and effect points placed. Tune fire settings on the FirearmMod. Leave muzzle flash, casings, sounds and recoil blank to use the game defaults.");
     }
 
     /// <summary>Moves the muzzle to the front of the barrel and the grip onto the handle.</summary>
     // The muzzle is the average of the frontmost vertices. The grip is the average of the vertices
     // behind the middle and below the barrel. Values stay as passed in when there are too few vertices.
-    private static void SnapFirearmMarkersToGeometry(Transform modelRoot, Vector3 fwd, Vector3 up,
+    private static void SnapFirearmMarkersToGeometry(Transform modelRoot, Transform magazine, Vector3 fwd, Vector3 up,
         ref Vector3 muzzle, ref Vector3 grip)
     {
         if (modelRoot == null || fwd.sqrMagnitude < 1e-6f || up.sqrMagnitude < 1e-6f) return;
@@ -1511,6 +1545,7 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         foreach (var mf in modelRoot.GetComponentsInChildren<MeshFilter>(true))
         {
             if (mf.sharedMesh == null || !mf.sharedMesh.isReadable) continue;
+            if (magazine != null && mf.transform.IsChildOf(magazine)) continue;
             var verts = mf.sharedMesh.vertices;
             var toWorld = mf.transform.localToWorldMatrix;
             for (int i = 0; i < verts.Length; i++) points.Add(toWorld.MultiplyPoint3x4(verts[i]));
@@ -1546,13 +1581,14 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         if (handleCount >= 8) grip = handle / handleCount;
     }
 
-    /// <summary>Combines the whole model into one mesh in the root's space, or returns null if there is nothing to combine.</summary>
-    private static Mesh CombineModelMesh(Transform modelRoot)
+    /// <summary>Combines the whole model, without its magazine, into one mesh in the root's space, or returns null if there is nothing to combine.</summary>
+    private static Mesh CombineModelMesh(Transform modelRoot, Transform magazine)
     {
         if (modelRoot == null) return null;
 
         var filters = modelRoot.GetComponentsInChildren<MeshFilter>(true)
             .Where(m => m.sharedMesh != null && m.sharedMesh.vertexCount > 0)
+            .Where(m => magazine == null || !m.transform.IsChildOf(magazine))
             .ToList();
         if (filters.Count == 0) return null;
 
@@ -1780,6 +1816,7 @@ public class ProjectDemiModWeaponExporter : EditorWindow
         
         weaponModel = null;
         statsObject = null;
+        firearmObject = null;
         weaponToModRoot = null;
         finalPrefab = null;
         
