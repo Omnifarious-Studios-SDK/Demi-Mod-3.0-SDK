@@ -1,6 +1,6 @@
 {
-    "version": "3.0.2",
-    "created": "2026-12-03",
+    "version": "3.0.3",
+    "created": "2026-12-23",
     "files": [
         {
             "path": "Assets/AddressableAssetsData",
@@ -1291,6 +1291,13 @@
             "folder": false
         },
         {
+            "path": "Assets/DemiMod Examples/Weapons/Example Pistol With Magazine.prefab",
+            "guid": "909f6f9a099274640af78b9d613af36d",
+            "hash": "d908ab616c42c12acb183e72de311ecc",
+            "metaHash": "8061894562fce7971ba56a25ecaf2fd1",
+            "folder": false
+        },
+        {
             "path": "Assets/DemiMod Examples/Weapons/Handle Cube.prefab",
             "guid": "f89318b66e673de48aedefab71b5d2d8",
             "hash": "fe4cc127843a3e611c313c3a547be7c6",
@@ -1412,7 +1419,7 @@
         {
             "path": "Assets/Editor/DemiMod/DemiModBase.Pipeline.cs",
             "guid": "17f3939f61e5f5a439abe6e66fc6329f",
-            "hash": "ac5212612dc79fabf1b93f5e925f52c8",
+            "hash": "a48f6c98381126bf368f3bfbc96e9328",
             "metaHash": "b4e6035d6a495de2bb9e00298ed31089",
             "folder": false
         },
@@ -1622,7 +1629,7 @@
         {
             "path": "Assets/Editor/DemiMod/ProjectDemiModWeaponExporter.cs",
             "guid": "124c2afa7744b9c4fb45193efdecf3be",
-            "hash": "1280c284914cb5ebb7b7503d7efcd807",
+            "hash": "c211ecb1ba8f94a81149b1612e620670",
             "metaHash": "90927cfd72d67084ef08dbe404ff59c8",
             "folder": false
         },
@@ -1643,7 +1650,7 @@
         {
             "path": "Assets/Editor/DemiMod/UI/DemiModExportGate.cs",
             "guid": "53250bd7edf545c4189ad3bf72d9dab0",
-            "hash": "95f2a62cf8cbdc4017cbe0ba47cd25d6",
+            "hash": "e2ce7fd9adc69606dc2dbbe78cd9124e",
             "metaHash": "1b40ae40b30d2357757e9dfb9a4b5888",
             "folder": false
         },
@@ -1652,6 +1659,13 @@
             "guid": "8d68c0e2fa6f5424c9d34e08544bce63",
             "hash": "d51e6b9b5ea58dd7624957b7261aa312",
             "metaHash": "a56ced228bb953a753cc30bee3ffb403",
+            "folder": false
+        },
+        {
+            "path": "Assets/Editor/DemiMod/UI/DemiModGameScripts.cs",
+            "guid": "07526e88550d3ca428800e328b513b2e",
+            "hash": "5921af0ed158fd68c6225b1e907df2c7",
+            "metaHash": "0fcf0577ff7723ccb1a7f7fa90df2941",
             "folder": false
         },
         {
@@ -1706,7 +1720,7 @@
         {
             "path": "Assets/Editor/DemiMod/Update/sdk-previous-files.txt",
             "guid": "ee5bb275b503c194b8fa6962f8dd395c",
-            "hash": "45605936b77922a8e9103c4cbc73a858",
+            "hash": "cfdea1e1e583cf505c148ea1506eb6f8",
             "metaHash": "ab7b21f2b3b7745ffa2ecc921a0ec770",
             "folder": false
         },
@@ -1716,6 +1730,20 @@
             "hash": "",
             "metaHash": "1427a010febd2ea6a082d4265bc5b678",
             "folder": true
+        },
+        {
+            "path": "Assets/Editor/DemiMod/Weapons/DemiModFirearmModEditor.cs",
+            "guid": "a09c956f30c1ce444852dfd00c0e37ed",
+            "hash": "2c3749674bcf75482aa109e50e00319a",
+            "metaHash": "4efc823457c3b3b62cf20ed765d14dd2",
+            "folder": false
+        },
+        {
+            "path": "Assets/Editor/DemiMod/Weapons/DemiModFirearmSetup.cs",
+            "guid": "efca587e9c16d924b84bfffc400a0804",
+            "hash": "adf90246f35ae26b456aa15f95d250e0",
+            "metaHash": "aef1d5854230ce4da6dfb59aa96e0356",
+            "folder": false
         },
         {
             "path": "Assets/Editor/DemiMod/Weapons/DemiModMeleeGripAnalyzer.cs",
@@ -14362,7 +14390,7 @@
         {
             "path": "Assets/Scripts/Demigod/FirearmMod.cs",
             "guid": "ffae6b6455b54cf45aff7d0bf31f1366",
-            "hash": "8d885ee97c63f4eafdcbf16e4aaae07a",
+            "hash": "0314a4aa6ea76ff28ad0ea7cf0ec1b88",
             "metaHash": "80a998ccfc05822b7ea76c9500d7230e",
             "folder": false
         },
@@ -17287,6 +17315,10 @@
         {
             "name": "com.unity.xr.management",
             "version": "4.6.1"
+        },
+        {
+            "name": "com.unity.xr.oculus",
+            "version": "4.5.2"
         },
         {
             "name": "com.unity.modules.accessibility",
